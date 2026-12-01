@@ -790,25 +790,30 @@ section[id] { scroll-margin-top: 110px; }
 </div>
 </div>
 <div id="lightstick-selection" class="space-y-4">
-<label class="block text-xs font-bold text-stone-900">選擇欲租借的手燈款式 <span class="text-[11px] font-normal text-[#A94F00] ml-1">📱搭配手機，每支手燈折抵 100 元！</span></label>
-<div class="bg-[#DCEEFF]/50 p-3 rounded-2xl border border-[#23466B]/15 space-y-1">
-<div class="text-[11px] font-bold text-[#23466B]">第一支手燈款式</div>
-<select id="selectedLightstick1" onchange="onLightstickChange(); validateAndCalculate();" class="w-full ios-input rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-[#23466B] focus:outline-none font-bold text-stone-950"></select>
-</div>
-<div class="flex items-center gap-2 pt-1 px-1">
-<input type="checkbox" id="moreLightsticksCheck" onchange="toggleMoreLightsticks()" class="w-4 h-4 accent-[#23466B] rounded cursor-pointer">
-<label for="moreLightsticksCheck" class="text-xs font-bold text-stone-900 cursor-pointer">是否租借一支以上的手燈？</label>
-</div>
-<div id="extraLightsticksContainer" class="space-y-3 hidden pl-3 border-l-2 border-[#23466B]/30 pt-1">
-<div class="bg-[#DCEEFF]/50 p-3 rounded-2xl border border-[#23466B]/15 space-y-1">
-<div class="text-[11px] font-bold text-[#23466B]">第二支手燈款式 (必填)</div>
-<select id="selectedLightstick2" onchange="calculatePrice()" class="w-full ios-input rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-[#23466B] focus:outline-none font-bold text-stone-950"></select>
-</div>
-<div class="bg-[#DCEEFF]/50 p-3 rounded-2xl border border-[#23466B]/15 space-y-1">
-<div class="text-[11px] font-bold text-[#23466B]">第三支手燈款式 (不必填)</div>
-<select id="selectedLightstick3" onchange="calculatePrice()" class="w-full ios-input rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-[#23466B] focus:outline-none font-bold text-stone-950"></select>
-</div>
-</div>
+  <label class="block text-xs font-bold text-stone-900">選擇欲租借的手燈款式 <span class="text-[11px] font-normal text-[#A94F00] ml-1">📱搭配手機，每支手燈折抵 100 元！</span></label>
+  <div class="bg-[#DCEEFF]/50 p-3 rounded-2xl border border-[#23466B]/15 space-y-1">
+    <div class="text-[11px] font-bold text-[#23466B]">第一支手燈款式</div>
+    <!-- 👇 移除 onLightstickChange(); 只保留 validateAndCalculate(); -->
+    <select id="selectedLightstick1" onchange="validateAndCalculate();" class="w-full ios-input rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-[#23466B] focus:outline-none font-bold text-stone-950"></select>
+  </div>
+
+  <div class="flex items-center gap-2 pt-1 px-1">
+    <input type="checkbox" id="moreLightsticksCheck" onchange="toggleMoreLightsticks()" class="w-4 h-4 accent-[#23466B] rounded cursor-pointer">
+    <label for="moreLightsticksCheck" class="text-xs font-bold text-stone-900 cursor-pointer">是否租借一支以上的手燈？</label>
+  </div>
+
+  <div id="extraLightsticksContainer" class="space-y-3 hidden pl-3 border-l-2 border-[#23466B]/30 pt-1">
+    <div class="bg-[#DCEEFF]/50 p-3 rounded-2xl border border-[#23466B]/15 space-y-1">
+      <div class="text-[11px] font-bold text-[#23466B]">第二支手燈款式 (必填)</div>
+      <!-- 👇 建議同步改為 validateAndCalculate(); 確保多支手燈庫存防撞與試算同步 -->
+      <select id="selectedLightstick2" onchange="validateAndCalculate();" class="w-full ios-input rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-[#23466B] focus:outline-none font-bold text-stone-950"></select>
+    </div>
+    <div class="bg-[#DCEEFF]/50 p-3 rounded-2xl border border-[#23466B]/15 space-y-1">
+      <div class="text-[11px] font-bold text-[#23466B]">第三支手燈款式 (不必填)</div>
+      <!-- 👇 建議同步改為 validateAndCalculate(); -->
+      <select id="selectedLightstick3" onchange="validateAndCalculate();" class="w-full ios-input rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-[#23466B] focus:outline-none font-bold text-stone-950"></select>
+    </div>
+  </div>
 </div>
 <div id="deposit-selection-container" class="space-y-2">
 <label class="block text-xs font-bold text-stone-900">選擇手機押金方案 <span class="text-red-600">*</span></label>
