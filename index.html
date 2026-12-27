@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,7 +42,11 @@
       --light-bg: #DCEEFF;
       --accent: #A94F00;
     }
-    html { scroll-behavior: smooth; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Noto Serif TC', serif;
       font-weight: 500;
@@ -52,6 +57,7 @@
       background-repeat: no-repeat;
       background-color: #23466B;
     }
+
     .ios-glass {
       background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(20px) saturate(180%);
@@ -59,12 +65,14 @@
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 0 20px 40px rgba(35, 70, 107, 0.12);
     }
+
     .ios-header {
       background: rgba(255, 255, 255, 0.6);
       backdrop-filter: blur(13px) saturate(180%);
       -webkit-backdrop-filter: blur(13px) saturate(180%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.8);
     }
+
     .ios-input {
       background: rgba(255, 255, 255, 0.9) !important;
       border: 1px solid rgba(186, 212, 240, 0.8) !important;
@@ -73,21 +81,40 @@
       max-width: 100% !important;
       box-sizing: border-box !important;
     }
+
     input[type="date"].ios-input {
       -webkit-appearance: none;
       appearance: none;
       min-width: 0;
     }
+
     .ios-input:focus {
       background: #ffffff !important;
       border-color: #23466B !important;
     }
+
+    .ios-input-group {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(186, 212, 240, 0.8);
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .ios-input-group:focus-within {
+      background: #ffffff;
+      border-color: #23466B;
+      box-shadow: 0 0 0 2px #23466B;
+    }
+
     .tab-btn.active {
       background-color: #23466B !important;
       color: #ffffff !important;
       box-shadow: 0 4px 12px rgba(35, 70, 107, 0.25);
     }
-    section[id] { scroll-margin-top: 110px; }
+
+    section[id] {
+      scroll-margin-top: 110px;
+    }
+
     .rented-badge {
       background: rgba(25, 45, 65, 0.45) !important;
       backdrop-filter: blur(4px) !important;
@@ -96,6 +123,7 @@
       opacity: 1;
       visibility: visible;
     }
+
     @media (hover: hover) and (pointer: fine) {
       .ios-glass:hover .rented-badge.auto-hoverable {
         opacity: 0 !important;
@@ -103,13 +131,18 @@
         pointer-events: none !important;
       }
     }
+
     @media (max-width: 768px) {
-      section[id] { scroll-margin-top: 73px; }
+      section[id] {
+        scroll-margin-top: 73px;
+      }
+
       .rented-badge {
         padding-top: 2rem !important;
         padding-bottom: 2rem !important;
       }
     }
+
     #lightsticks-grid .stock-badge {
       position: absolute !important;
       left: 50% !important;
@@ -126,6 +159,7 @@
     }
   </style>
 </head>
+
 <body class="text-stone-950 min-h-screen flex flex-col selection:bg-[#A94F00] selection:text-white">
   <!-- 導覽列 -->
   <header class="sticky top-0 z-50 ios-header shadow-sm">
@@ -170,8 +204,12 @@
       </div>
       <p class="text-stone-900 text-sm sm:text-base font-bold pb-1">5,000萬長焦鏡頭錄影，輕鬆記錄演唱會最美瞬間！</p>
       <div class="flex flex-wrap justify-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-bold text-stone-900 pt-1">
-        <span class="flex items-center gap-1.5 bg-[#DCEEFF]/90 border border-[#23466B]/20 px-3 sm:px-4 py-2 rounded-2xl shadow-sm"><i class="fa-solid fa-gift text-[#A94F00]"></i> 手機加租手燈折抵 100 元</span>
-        <span class="flex items-center gap-1.5 bg-[#DCEEFF]/90 border border-[#23466B]/20 px-3 sm:px-4 py-2 rounded-2xl shadow-sm"><i class="fa-solid fa-location-dot text-[#23466B]"></i> 台南面交 ｜ 台中面交 ｜ 賣貨便</span>
+        <span class="flex items-center gap-1.5 bg-[#DCEEFF]/90 border border-[#23466B]/20 px-3 sm:px-4 py-2 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-gift text-[#A94F00]"></i> 手機加租手燈折抵 100 元
+        </span>
+        <span class="flex items-center gap-1.5 bg-[#DCEEFF]/90 border border-[#23466B]/20 px-3 sm:px-4 py-2 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-location-dot text-[#23466B]"></i> 台南面交 ｜ 台中面交 ｜ 賣貨便
+        </span>
       </div>
     </div>
   </section>
@@ -180,10 +218,18 @@
   <div class="max-w-3xl mx-auto px-3 sm:px-4 pb-6 w-full">
     <div class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] space-y-2">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-        <a href="#phone-section" class="flex items-center justify-center gap-1.5 bg-white/80 hover:bg-[#23466B] hover:text-white text-[#23466B] border border-[#23466B]/20 p-2.5 sm:p-3 rounded-2xl text-sm font-bold transition shadow-sm"><i class="fa-solid fa-mobile-screen"></i> 手機租借</a>
-        <a href="#lightstick-section-view" class="flex items-center justify-center gap-1.5 bg-white/80 hover:bg-[#23466B] hover:text-white text-[#23466B] border border-[#23466B]/20 p-2.5 sm:p-3 rounded-2xl text-sm font-bold transition shadow-sm"><i class="fa-solid fa-wand-magic-sparkles"></i> 手燈租借</a>
-        <a href="#order-section" class="flex items-center justify-center gap-1.5 bg-white/80 hover:bg-[#23466B] hover:text-white text-[#23466B] border border-[#23466B]/20 p-2.5 sm:p-3 rounded-2xl text-sm font-bold transition shadow-sm"><i class="fa-solid fa-calculator"></i> 租金試算</a>
-        <a href="#contact-section" class="flex items-center justify-center gap-1.5 bg-white/80 hover:bg-[#23466B] hover:text-white text-[#23466B] border border-[#23466B]/20 p-2.5 sm:p-3 rounded-2xl text-sm font-bold transition shadow-sm"><i class="fa-solid fa-address-book"></i> 聯絡資訊</a>
+        <a href="#phone-section" class="flex items-center justify-center gap-1.5 bg-white/80 hover:bg-[#23466B] hover:text-white text-[#23466B] border border-[#23466B]/20 p-2.5 sm:p-3 rounded-2xl text-sm font-bold transition shadow-sm">
+          <i class="fa-solid fa-mobile-screen"></i> 手機租借
+        </a>
+        <a href="#lightstick-section-view" class="flex items-center justify-center gap-1.5 bg-white/80 hover:bg-[#23466B] hover:text-white text-[#23466B] border border-[#23466B]/20 p-2.5 sm:p-3 rounded-2xl text-sm font-bold transition shadow-sm">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> 手燈租借
+        </a>
+        <a href="#order-section" class="flex items-center justify-center gap-1.5 bg-white/80 hover:bg-[#23466B] hover:text-white text-[#23466B] border border-[#23466B]/20 p-2.5 sm:p-3 rounded-2xl text-sm font-bold transition shadow-sm">
+          <i class="fa-solid fa-calculator"></i> 租金試算
+        </a>
+        <a href="#contact-section" class="flex items-center justify-center gap-1.5 bg-white/80 hover:bg-[#23466B] hover:text-white text-[#23466B] border border-[#23466B]/20 p-2.5 sm:p-3 rounded-2xl text-sm font-bold transition shadow-sm">
+          <i class="fa-solid fa-address-book"></i> 聯絡資訊
+        </a>
       </div>
     </div>
   </div>
@@ -225,10 +271,15 @@
                 <p class="pt-1 text-stone-900">🔹 <b>取消規定：</b> 取機日<b>5天內</b>取消將收取 NT$ 200 跑單費。</p>
                 <p class="pt-1 text-stone-900">🔹 <b>租期說明：</b> 1/1 租借、1/2 歸還為 1 天 = NT$ 550。</p>
               </div>
-              <button type="button" onclick="selectPhoneOnly('S24U')" class="hidden md:inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/40 bg-white/30 px-8 py-3 text-sm font-black tracking-wider text-[#23466B] shadow-[0_4px_14px_rgba(35,70,107,0.10)] backdrop-blur-xl transition-all duration-300 hover:bg-white/50 hover:shadow-[0_6px_18px_rgba(35,70,107,0.16)] active:scale-95">立即預約</button>
+              <button type="button" onclick="selectPhoneOnly('S24U')" class="hidden md:inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/40 bg-white/30 px-8 py-3 text-sm font-black tracking-wider text-[#23466B] shadow-[0_4px_14px_rgba(35,70,107,0.10)] backdrop-blur-xl transition-all duration-300 hover:bg-white/50 hover:shadow-[0_6px_18px_rgba(35,70,107,0.16)] active:scale-95">
+                立即預約
+              </button>
             </div>
-            <div class="md:hidden flex justify-center w-full">
-              <button type="button" onclick="selectPhoneOnly('S24U')" class="inline-flex w-full items-center justify-center rounded-full border border-white/40 bg-white/10 px-8 py-3 text-sm font-black tracking-wider text-[#23466B] shadow-[0_4px_14px_rgba(35,70,107,0.10)] backdrop-blur-xl transition-all duration-300 hover:bg-white/50 active:scale-95">立即預約</button>
+            <!-- 手機版按鈕：拉開上方間距 mt-4、置中、寬度 70%、高度約 90% -->
+            <div class="md:hidden flex justify-center w-full mt-4 pt-1">
+              <button type="button" onclick="selectPhoneOnly('S24U')" class="inline-flex w-[70%] items-center justify-center rounded-full border border-white/40 bg-white/10 px-6 py-2.5 text-sm font-black tracking-wider text-[#23466B] shadow-[0_4px_14px_rgba(35,70,107,0.10)] backdrop-blur-xl transition-all duration-300 hover:bg-white/50 active:scale-95">
+                立即預約
+              </button>
             </div>
           </div>
         </div>
@@ -265,10 +316,15 @@
                 <p class="pt-1 text-stone-900">🔹 <b>取消規定：</b> 取機日<b>5天內</b>取消將收取 NT$ 200 跑單費。</p>
                 <p class="pt-1 text-stone-900">🔹 <b>租期說明：</b> 1/1 租借、1/2 歸還為 1 天 = NT$ 600。</p>
               </div>
-              <button type="button" onclick="selectPhoneOnly('S25U')" class="hidden md:inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/40 bg-white/30 px-8 py-3 text-sm font-black tracking-wider text-[#23466B] shadow-[0_4px_14px_rgba(35,70,107,0.10)] backdrop-blur-xl transition-all duration-300 hover:bg-white/50 hover:shadow-[0_6px_18px_rgba(35,70,107,0.16)] active:scale-95">立即預約</button>
+              <button type="button" onclick="selectPhoneOnly('S25U')" class="hidden md:inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/40 bg-white/30 px-8 py-3 text-sm font-black tracking-wider text-[#23466B] shadow-[0_4px_14px_rgba(35,70,107,0.10)] backdrop-blur-xl transition-all duration-300 hover:bg-white/50 hover:shadow-[0_6px_18px_rgba(35,70,107,0.16)] active:scale-95">
+                立即預約
+              </button>
             </div>
-            <div class="md:hidden flex justify-center w-full">
-              <button type="button" onclick="selectPhoneOnly('S25U')" class="inline-flex w-full items-center justify-center rounded-full border border-white/40 bg-white/10 px-8 py-3 text-sm font-black tracking-wider text-[#23466B] shadow-[0_4px_14px_rgba(35,70,107,0.10)] backdrop-blur-xl transition-all duration-300 hover:bg-white/50 active:scale-95">立即預約</button>
+            <!-- 手機版按鈕：拉開上方間距 mt-4、置中、寬度 70%、高度約 90% -->
+            <div class="md:hidden flex justify-center w-full mt-4 pt-1">
+              <button type="button" onclick="selectPhoneOnly('S25U')" class="inline-flex w-[70%] items-center justify-center rounded-full border border-white/40 bg-white/10 px-6 py-2.5 text-sm font-black tracking-wider text-[#23466B] shadow-[0_4px_14px_rgba(35,70,107,0.10)] backdrop-blur-xl transition-all duration-300 hover:bg-white/50 active:scale-95">
+                立即預約
+              </button>
             </div>
           </div>
         </div>
@@ -322,54 +378,175 @@
             <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
           </div>
         </div>
+
         <div data-name="BABYMONSTER" data-price="400" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('BABYMONSTER')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">BABYMONSTER</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="babymonster lightstick.png" alt="BABYMONSTER手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">BABYMONSTER</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="babymonster lightstick.png" alt="BABYMONSTER手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="BIGBANG" data-price="400" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('BIGBANG')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">BIGBANG</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">皇冠棒 Ver. 4</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="bigbang lightstick ver4.png" alt="BIGBANG手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">BIGBANG</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">皇冠棒 Ver. 4</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="bigbang lightstick ver4.png" alt="BIGBANG手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="BLACKPINK" data-price="400" data-group="girl" data-multi="2" onclick="handleLightstickCardClick('BLACKPINK')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">BLACKPINK</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">粉錘 Ver. 2</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：2</span><img src="blackpink.png" alt="BLACKPINK手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">BLACKPINK</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">粉錘 Ver. 2</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：2</span>
+              <img src="blackpink.png" alt="BLACKPINK手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="BOYNEXTDOOR" data-price="400" data-group="boy" data-multi="2" onclick="handleLightstickCardClick('BOYNEXTDOOR')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">BOYNEXTDOOR</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：2</span><img src="boynextdoor lightstick.png" alt="BOYNEXTDOOR手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">BOYNEXTDOOR</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：2</span>
+              <img src="boynextdoor lightstick.png" alt="BOYNEXTDOOR手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="BTS" data-price="400" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('BTS')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">BTS</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">阿米棒 Ver. 4</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="bts lightstick ver4.png" alt="BTS手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">BTS</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">阿米棒 Ver. 4</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="bts lightstick ver4.png" alt="BTS手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="CLOSE YOUR EYES" data-price="300" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('CLOSE YOUR EYES')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">CLOSE YOUR EYES</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="closeyoureyes lightstick.png" alt="CLOSE YOUR EYES手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">CLOSE YOUR EYES</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="closeyoureyes lightstick.png" alt="CLOSE YOUR EYES手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div>
+          </div>
         </div>
+
         <div data-name="CNBLUE" data-price="400" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('CNBLUE')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">CNBLUE</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="cnblue lightstick.png" alt="CNBLUE手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">CNBLUE</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="cnblue lightstick.png" alt="CNBLUE手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="CORTIS" data-price="400" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('CORTIS')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">CORTIS</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="cortis lightstick.png" alt="CORTIS手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">CORTIS</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="cortis lightstick.png" alt="CORTIS手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="EVNNE" data-price="250" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('EVNNE')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">EVNNE</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 1</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="evnne lightstick.png" alt="EVNNE手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 250 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">EVNNE</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 1</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="evnne lightstick.png" alt="EVNNE手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 250 / 次</div>
+          </div>
         </div>
+
         <div data-name="EXO" data-price="400" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('EXO')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">EXO</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 3</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="exo lightstick ver3.png" alt="EXO手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">EXO</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 3</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="exo lightstick ver3.png" alt="EXO手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="fromis_9" data-price="400" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('fromis_9')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">fromis_9</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 1</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="fromis9.png" alt="fromis_9手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">fromis_9</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 1</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="fromis9.png" alt="fromis_9手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="FTISLAND" data-price="400" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('FTISLAND')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">FTISLAND</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="ftisland lightstick.png" alt="FTISLAND手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">FTISLAND</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="ftisland lightstick.png" alt="FTISLAND手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="GFRIEND" data-price="300" data-group="girl" data-multi="2" onclick="handleLightstickCardClick('GFRIEND')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
           <div>
             <div class="font-black text-xs sm:text-sm text-[#23466B]">GFRIEND</div>
@@ -390,26 +567,77 @@
             <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div>
           </div>
         </div>
+
         <div data-name="Girls' Generation" data-price="250" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('Girls\' Generation')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">Girls' Generation</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="snsd.png" alt="Girls' Generation手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 250 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">Girls' Generation</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="snsd.png" alt="Girls' Generation手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 250 / 次</div>
+          </div>
         </div>
+
         <div data-name="Hearts2Hearts" data-price="400" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('Hearts2Hearts')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">Hearts2Hearts</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="Hearts2Hearts lightstick.png" alt="Hearts2Hearts手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">Hearts2Hearts</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="Hearts2Hearts lightstick.png" alt="Hearts2Hearts手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="ILLIT" data-price="400" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('ILLIT')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">ILLIT</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="illit lightstick.png" alt="ILLIT手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">ILLIT</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="illit lightstick.png" alt="ILLIT手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
-        <div data-name="IU Ver. 3" data-price="400" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('IU Ver. 3')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">IU</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 3</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="iu lightstick ver3.png" alt="IU手燈 Ver. 3" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+
+        <div data-name="IU" data-price="400" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('IU')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">IU</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 3</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="iu lightstick ver3.png" alt="IU手燈 Ver. 3" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="ITZY" data-price="400" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('ITZY')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">ITZY</div><div id="itzy-version-text" class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 2</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="itzy lightstick ver2.png" alt="ITZY手燈 Ver2" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">ITZY</div>
+            <div id="itzy-version-text" class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 2</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="itzy lightstick ver2.png" alt="ITZY手燈 Ver2" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="IVE" data-price="400" data-group="girl" data-multi="2" onclick="handleLightstickCardClick('IVE')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
           <div>
             <div class="font-black text-xs sm:text-sm text-[#23466B]">IVE</div>
@@ -430,69 +658,229 @@
             <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
           </div>
         </div>
+
         <div data-name="izna" data-price="400" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('izna')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">izna</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="izna lightstick.png" alt="izna手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">izna</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="izna lightstick.png" alt="izna手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="Kep1er" data-price="300" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('Kep1er')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">Kep1er</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 1</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="kep1er lightstick ver1.png" alt="Kep1er手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">Kep1er</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 1</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="kep1er lightstick ver1.png" alt="Kep1er手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div>
+          </div>
         </div>
+
         <div data-name="KISS OF LIFE" data-price="300" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('KISS OF LIFE')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">KISS OF LIFE</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="kissoflife lightstick.png" alt="KISS OF LIFE手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">KISS OF LIFE</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="kissoflife lightstick.png" alt="KISS OF LIFE手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div>
+          </div>
         </div>
+
         <div data-name="LE SSERAFIM" data-price="400" data-group="girl" data-multi="2" onclick="handleLightstickCardClick('LE SSERAFIM')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">LE SSERAFIM</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：2</span><img src="lesserafim lightstick.png" alt="LE SSERAFIM手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">LE SSERAFIM</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：2</span>
+              <img src="lesserafim lightstick.png" alt="LE SSERAFIM手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="NMIXX" data-price="300" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('NMIXX')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">NMIXX</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 1</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="nmixx lightstick ver1.png" alt="NMIXX手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">NMIXX</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 1</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="nmixx lightstick ver1.png" alt="NMIXX手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div>
+          </div>
         </div>
+
         <div data-name="Red Velvet" data-price="400" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('Red Velvet')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">Red Velvet</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 1</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="redvelvet lightstick ver1.png" alt="Red Velvet手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">Red Velvet</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 1</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="redvelvet lightstick ver1.png" alt="Red Velvet手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="RIIZE" data-price="400" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('RIIZE')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">RIIZE</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="riize lightstick.png" alt="RIIZE手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">RIIZE</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="riize lightstick.png" alt="RIIZE手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="SEVENTEEN" data-price="400" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('SEVENTEEN')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">SEVENTEEN</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">十週年克拉棒</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="seventeen lightstick 10th.png" alt="SEVENTEEN手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">SEVENTEEN</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">十週年克拉棒</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="seventeen lightstick 10th.png" alt="SEVENTEEN手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="STAYC" data-price="300" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('STAYC')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">STAYC</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="stayc lightstick.png" alt="STAYC手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">STAYC</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="stayc lightstick.png" alt="STAYC手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div>
+          </div>
         </div>
+
         <div data-name="Stray Kids" data-price="400" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('Stray Kids')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">Stray Kids</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 2</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="straykids lightstick ver2.png" alt="Stray Kids手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">Stray Kids</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 2</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="straykids lightstick ver2.png" alt="Stray Kids手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="TREASURE" data-price="400" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('TREASURE')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">TREASURE</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 2</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="treasure lightstick ver2.png" alt="TREASURE手燈 Ver2" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">TREASURE</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 2</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="treasure lightstick ver2.png" alt="TREASURE手燈 Ver2" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="tripleS" data-price="300" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('tripleS')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">tripleS</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="triples lightstick.png" alt="tripleS手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">tripleS</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="triples lightstick.png" alt="tripleS手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div>
+          </div>
         </div>
+
         <div data-name="TWICE" data-price="222" data-group="girl" data-multi="2" onclick="handleLightstickCardClick('TWICE')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">TWICE</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">糖果棒 Ver.3</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：2</span><img src="twice lightstick ver3.png" alt="TWICE手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 222 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">TWICE</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">糖果棒 Ver.3</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：2</span>
+              <img src="twice lightstick ver3.png" alt="TWICE手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 222 / 次</div>
+          </div>
         </div>
+
         <div data-name="TWS" data-price="400" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('TWS')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">TWS</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="tws lightstick.png" alt="TWS手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">TWS</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">官方手燈</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="tws lightstick.png" alt="TWS手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="TXT" data-price="400" data-group="boy" data-multi="1" onclick="handleLightstickCardClick('TXT')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">TXT</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 2</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="txt lightstick ver2.png" alt="TXT手燈 Ver2" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">TXT</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 2</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="txt lightstick ver2.png" alt="TXT手燈 Ver2" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">NT$ 400 / 次</div>
+          </div>
         </div>
+
         <div data-name="WJSN" data-price="300" data-group="girl" data-multi="1" onclick="handleLightstickCardClick('WJSN')" class="ios-glass p-3 sm:p-4 rounded-[24px] sm:rounded-[28px] text-center transition hover:scale-[1.02] flex flex-col justify-between cursor-pointer relative overflow-hidden group">
-          <div><div class="font-black text-xs sm:text-sm text-[#23466B]">WJSN</div><div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 2</div><div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center"><span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span><img src="wjsn lightstick.png" alt="WJSN手燈" class="h-full object-contain scale-[1.8]"></div></div>
-          <div><div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div></div>
+          <div>
+            <div class="font-black text-xs sm:text-sm text-[#23466B]">WJSN</div>
+            <div class="text-[11px] text-stone-700 mb-1.5 font-bold">Ver. 2</div>
+            <div class="relative w-full h-36 sm:h-48 bg-white/50 rounded-xl overflow-hidden mb-2 border border-[#23466B]/10 flex items-center justify-center">
+              <span class="stock-badge text-[#23466B] text-[11px] font-black z-10 drop-shadow-sm">庫存：1</span>
+              <img src="wjsn lightstick.png" alt="WJSN手燈" class="h-full object-contain scale-[1.8]">
+            </div>
+          </div>
+          <div>
+            <div class="text-[#23466B] font-bold text-[11px] sm:text-xs bg-[#DCEEFF] py-1 rounded-xl border border-[#23466B]/20">優惠價 NT$ 300 / 次</div>
+          </div>
         </div>
       </div>
     </section>
@@ -583,14 +971,30 @@
             <label class="block text-xs font-bold text-stone-900 mb-1.5">姓名 <span class="text-red-600">*</span> <span class="text-[11px] font-normal text-stone-600 ml-1">租手機者必填</span></label>
             <input type="text" id="custName" required placeholder="例 : 朴枕擁" class="w-full ios-input rounded-2xl p-3 text-sm focus:ring-2 focus:ring-[#23466B] focus:outline-none font-bold text-stone-950">
           </div>
+
+          <!-- 社群帳號：同一個白框內上下切割 -->
           <div>
-            <label class="block text-xs font-bold text-stone-900 mb-1.5">Instagram / Threads <span class="text-red-600">*</span></label>
-            <input type="text" id="socialId" required placeholder="例 : rayeonzz" class="w-full ios-input rounded-2xl p-3 text-sm focus:ring-2 focus:ring-[#23466B] focus:outline-none font-bold text-stone-950">
+            <label class="block text-xs font-bold text-stone-900 mb-1.5">Instagram / Threads / Facebook <span class="text-red-600">*</span></label>
+            <div class="ios-input-group rounded-2xl overflow-hidden flex flex-col">
+              <select id="socialPlatform" required class="w-full bg-transparent px-3 py-2.5 text-sm font-bold text-[#23466B] focus:outline-none border-b border-[#23466B]/15 cursor-pointer">
+                <option value="Instagram">Instagram</option>
+                <option value="Threads">Threads</option>
+                <option value="Facebook">Facebook</option>
+              </select>
+              <input type="text" id="socialId" required placeholder="請輸入該平台的帳號名稱 (例 : rayeonzz)" class="w-full bg-transparent p-3 text-sm font-bold text-stone-950 focus:outline-none">
+            </div>
           </div>
+
           <div>
             <label class="block text-xs font-bold text-stone-900 mb-1.5">LINE ID <span id="lineRequiredMark" class="text-red-600">*</span></label>
-            <input type="text" id="lineId" placeholder="請輸入您的 LINE ID (選填)" class="w-full ios-input rounded-2xl p-3 text-sm focus:ring-2 focus:ring-[#23466B] focus:outline-none font-bold text-stone-950">
+            <input type="text" id="lineId" placeholder="請輸入您的 LINE ID" class="w-full ios-input rounded-2xl p-3 text-sm focus:ring-2 focus:ring-[#23466B] focus:outline-none font-bold text-stone-950">
           </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-900 mb-1.5">LINE 名稱 <span id="lineNameRequiredMark" class="text-red-600">*</span></label>
+            <input type="text" id="lineName" placeholder="請輸入您的 LINE 顯示名稱" class="w-full ios-input rounded-2xl p-3 text-sm focus:ring-2 focus:ring-[#23466B] focus:outline-none font-bold text-stone-950">
+          </div>
+
           <div>
             <label class="block text-xs font-bold text-stone-900 mb-1.5">備註</label>
             <textarea id="remarks" placeholder="其他需求請留這邊(。・・)ノ" rows="1" class="w-full ios-input rounded-2xl p-3 text-sm focus:ring-2 focus:ring-[#23466B] focus:outline-none font-bold text-stone-950"></textarea>
@@ -600,7 +1004,7 @@
         <div id="inlineSuccessMessage" class="hidden bg-[#DCEEFF] border-2 border-[#23466B] p-4 rounded-2xl text-center space-y-3 shadow-md">
           <div class="text-[#23466B] font-black text-base flex items-center justify-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> 預約資料已成功送出！</div>
           <p id="successCopyStatus" class="text-sm text-stone-900 font-bold leading-relaxed whitespace-pre-line">請確認下方預約明細，並傳送給 rayeonzz 完成預約確認。</p>
-          <textarea id="reservationDetailsText" readonly rows="9" aria-label="預約明細，可長按選取複製" class="w-full box-border bg-white border border-[#23466B]/30 rounded-xl p-3 text-left text-sm text-stone-900 leading-relaxed select-text" style="user-select:text;-webkit-user-select:text;overflow-wrap:anywhere;"></textarea>
+          <textarea id="reservationDetailsText" readonly rows="10" aria-label="預約明細，可長按選取複製" class="w-full box-border bg-white border border-[#23466B]/30 rounded-xl p-3 text-left text-sm text-stone-900 leading-relaxed select-text" style="user-select:text;-webkit-user-select:text;overflow-wrap:anywhere;"></textarea>
           <button type="button" id="copyReservationBtn" onclick="copyReservationDetails()" class="w-full bg-[#23466B] hover:bg-[#1a3552] text-white font-black py-3 rounded-2xl shadow transition text-sm"><i class="fa-solid fa-copy mr-2"></i>複製預約明細</button>
           <a href="https://lin.ee/PfuiYiA" target="_blank" rel="noopener noreferrer" id="inlineLineBtn" class="w-full box-border bg-[#06C755] hover:bg-[#05b34c] text-white font-black py-3 rounded-2xl shadow transition text-sm flex items-center justify-center gap-2 no-underline"><img src="lineicon.PNG" alt="LINE" class="w-5 h-5 object-contain"> 開啟 LINE 傳送預約明細</a>
           <p class="text-xs text-stone-700 font-semibold leading-relaxed">
@@ -679,21 +1083,71 @@
 
   <script>
     const scriptURL = "https://rayeonzz-gas-proxy.911124frank.workers.dev";
+
+    // 下拉選單顯示版本 (例如 Ver. 1)；寫入試算表時會透過 normalizeVersionStr() 移除空格 (變成 Ver.1)
     const lightstickList = [
-      { name: "aespa Ver. 1", price: 400 }, { name: "aespa Ver. 2", price: 400 }, { name: "BABYMONSTER", price: 400 },
-      { name: "BIGBANG", price: 400 }, { name: "BLACKPINK", price: 400 }, { name: "BOYNEXTDOOR", price: 400 },
-      { name: "BTS", price: 400 }, { name: "CLOSE YOUR EYES", price: 300 }, { name: "CNBLUE", price: 400 },
-      { name: "CORTIS", price: 400 }, { name: "EVNNE", price: 250 }, { name: "EXO", price: 400 },
-      { name: "fromis_9", price: 400 }, { name: "FTISLAND", price: 400 }, { name: "GFRIEND Ver. 3", price: 300 },
-      { name: "GFRIEND Japan", price: 300 }, { name: "Girls' Generation", price: 250 }, { name: "Hearts2Hearts", price: 400 },
-      { name: "ILLIT", price: 400 }, { name: "IU Ver. 3", price: 400 }, { name: "ITZY", price: 400 },
-      { name: "IVE Ver. 1", price: 400 }, { name: "IVE Ver. 2", price: 400 }, { name: "izna", price: 400 },
-      { name: "Kep1er", price: 300 }, { name: "KISS OF LIFE", price: 300 }, { name: "LE SSERAFIM", price: 400 },
-      { name: "NMIXX", price: 300 }, { name: "Red Velvet", price: 400 }, { name: "RIIZE", price: 400 },
-      { name: "SEVENTEEN", price: 400 }, { name: "STAYC", price: 300 }, { name: "Stray Kids", price: 400 },
-      { name: "TREASURE", price: 400 }, { name: "tripleS", price: 300 }, { name: "TWICE", price: 222 },
-      { name: "TWS", price: 400 }, { name: "TXT", price: 400 }, { name: "WJSN", price: 300 }
+      { name: "aespa Ver. 1", price: 400 },
+      { name: "aespa Ver. 2", price: 400 },
+      { name: "BABYMONSTER", price: 400 },
+      { name: "BIGBANG Ver. 4", price: 400 },
+      { name: "BLACKPINK Ver. 2", price: 400 },
+      { name: "BOYNEXTDOOR", price: 400 },
+      { name: "BTS Ver. 4", price: 400 },
+      { name: "CLOSE YOUR EYES", price: 300 },
+      { name: "CNBLUE", price: 400 },
+      { name: "CORTIS", price: 400 },
+      { name: "EVNNE Ver. 1", price: 250 },
+      { name: "EXO Ver. 3", price: 400 },
+      { name: "fromis_9 Ver. 1", price: 400 },
+      { name: "FTISLAND", price: 400 },
+      { name: "GFRIEND Ver. 3", price: 300 },
+      { name: "GFRIEND Japan", price: 300 },
+      { name: "Girls' Generation", price: 250 },
+      { name: "Hearts2Hearts", price: 400 },
+      { name: "ILLIT", price: 400 },
+      { name: "IU Ver. 3", price: 400 },
+      { name: "ITZY Ver. 2", price: 400 },
+      { name: "IVE Ver. 1", price: 400 },
+      { name: "IVE Ver. 2", price: 400 },
+      { name: "izna", price: 400 },
+      { name: "Kep1er Ver. 1", price: 300 },
+      { name: "KISS OF LIFE", price: 300 },
+      { name: "LE SSERAFIM", price: 400 },
+      { name: "NMIXX Ver. 1", price: 300 },
+      { name: "Red Velvet Ver. 1", price: 400 },
+      { name: "RIIZE", price: 400 },
+      { name: "SEVENTEEN", price: 400 },
+      { name: "STAYC", price: 300 },
+      { name: "Stray Kids Ver. 2", price: 400 },
+      { name: "TREASURE Ver. 2", price: 400 },
+      { name: "tripleS", price: 300 },
+      { name: "TWICE Ver. 3", price: 222 },
+      { name: "TWS", price: 400 },
+      { name: "TXT Ver. 2", price: 400 },
+      { name: "WJSN Ver. 2", price: 300 }
     ];
+
+    // 將 Ver. 1 / Ver. 2 等中間的空格移除，統一成 Ver.1 / Ver.2 供試算表寫入與比對
+    function normalizeVersionStr(str) {
+      return String(str || '').replace(/Ver\.\s+(\d+)/gi, 'Ver.$1').trim();
+    }
+
+    // 判斷訂單項目是否符合某支手燈（相容舊訂單無版本號與新訂單無空格格式）
+    function orderMatchesLightstick(orderItem, lsName) {
+      if (!orderItem || !lsName) return false;
+      const normOrder = normalizeVersionStr(orderItem);
+      const normLs = normalizeVersionStr(lsName);
+      if (normOrder.includes(normLs)) return true;
+
+      // 相容舊訂單只寫團名的情況（不含多版本團 aespa/GFRIEND/IVE）
+      const baseName = lsName.replace(/\s+Ver\.\s*\d+$/i, '').trim();
+      if (baseName !== lsName && !['aespa', 'GFRIEND', 'IVE'].includes(baseName)) {
+        const parts = normOrder.split('+').map(s => s.trim());
+        if (parts.includes(baseName)) return true;
+      }
+      return false;
+    }
+
     let cloudOrders = [];
     let adminSessionToken = '';
     let isSubmitting = false;
@@ -704,6 +1158,7 @@
       if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
       return 'req-' + Date.now() + '-' + Math.random().toString(36).slice(2);
     }
+
     function setSubmitPending(pending) {
       isSubmitting = pending;
       const btn = document.getElementById('submitBtn');
@@ -716,11 +1171,13 @@
       }
       if (status) status.classList.toggle('hidden', !pending);
     }
+
     function escapeHtml(value) {
       return String(value == null ? '' : value)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
+
     async function copyReservationDetails() {
       const detailsBox = document.getElementById('reservationDetailsText');
       const statusText = document.getElementById('successCopyStatus');
@@ -740,6 +1197,7 @@
       detailsBox.setSelectionRange(0, detailsBox.value.length);
       if (statusText) statusText.innerText = '已選取預約明細。若未自動複製，請長按文字選取「複製」，再貼到 LINE。';
     }
+
     function formatDateToFriendly(dateStr) {
       if (!dateStr) return '';
       let clean = dateStr.includes('T') ? dateStr.split('T')[0] : dateStr;
@@ -747,11 +1205,13 @@
       const parts = clean.split('-');
       return parts.length === 3 ? `${parts[0]}/${parts[1]}/${parts[2]}` : clean;
     }
+
     function cleanDateStr(dateStr) {
       if (!dateStr) return '';
       const clean = dateStr.includes('T') ? dateStr.split('T')[0] : dateStr;
       return clean.trim().replace(/\//g, '-');
     }
+
     function updateLightstickCounts() {
       const cards = document.querySelectorAll('#lightsticks-grid > div');
       let totalAll = 0, totalBoy = 0, totalGirl = 0, totalDiscount = 0;
@@ -769,6 +1229,7 @@
       document.getElementById('count-girl').innerText = totalGirl;
       document.getElementById('count-discount').innerText = totalDiscount;
     }
+
     function filterLightsticks(type) {
       const btnAll = document.getElementById('filter-btn-all');
       const btnBoy = document.getElementById('filter-btn-boy');
@@ -793,12 +1254,14 @@
         cards.forEach(card => card.style.display = (parseInt(card.getAttribute('data-price')) < 400) ? 'flex' : 'none');
       }
     }
+
     function toggleMobileMenu() {
       const menu = document.getElementById('mobileMenuDropdown');
       const icon = document.getElementById('menuIcon');
       menu.classList.toggle('hidden');
       icon.className = menu.classList.contains('hidden') ? "fa-solid fa-bars" : "fa-solid fa-xmark";
     }
+
     function fetchRentedStatus() {
       fetch(`${scriptURL}?action=publicInventory`)
         .then(response => response.json())
@@ -823,6 +1286,7 @@
         })
         .catch(err => console.log('檢查檔期失敗：', err));
     }
+
     function renderRentedStatus(activeOrders) {
       const s24uBanners = document.getElementById('phone-rented-banners-s24u');
       const s25uBanners = document.getElementById('phone-rented-banners-s25u');
@@ -838,26 +1302,45 @@
       activeOrders.forEach(order => {
         if (!order.start || !order.end) return;
         const cleanStart = order.start, cleanEnd = order.end;
-        if (order.item.includes('S25U')) addPhoneRentedBanner('S25U', cleanStart, cleanEnd);
-        else if (order.item.includes('S24U') || order.item.includes('手機')) addPhoneRentedBanner('S24U', cleanStart, cleanEnd);
+        const normItem = normalizeVersionStr(order.item);
 
-        if (order.item.includes('aespa')) {
-          if (order.item.includes('Ver. 2')) { aespaVer2Rented++; markSpecificVersionRented('aespa', 'Ver. 2', cleanStart, cleanEnd); }
-          else { aespaVer1Rented++; markSpecificVersionRented('aespa', 'Ver. 1', cleanStart, cleanEnd); }
+        if (normItem.includes('S25U')) addPhoneRentedBanner('S25U', cleanStart, cleanEnd);
+        else if (normItem.includes('S24U') || normItem.includes('手機')) addPhoneRentedBanner('S24U', cleanStart, cleanEnd);
+
+        if (normItem.includes('aespa')) {
+          if (normItem.includes('Ver.2')) {
+            aespaVer2Rented++;
+            markSpecificVersionRented('aespa', 'Ver. 2', cleanStart, cleanEnd);
+          } else {
+            aespaVer1Rented++;
+            markSpecificVersionRented('aespa', 'Ver. 1', cleanStart, cleanEnd);
+          }
         }
-        if (order.item.includes('GFRIEND')) {
-          if (order.item.includes('Japan')) { gfriendJapanRented++; markSpecificVersionRented('GFRIEND', 'Japan', cleanStart, cleanEnd); }
-          else { gfriendVer3Rented++; markSpecificVersionRented('GFRIEND', 'Ver. 3', cleanStart, cleanEnd); }
+        if (normItem.includes('GFRIEND')) {
+          if (normItem.includes('Japan')) {
+            gfriendJapanRented++;
+            markSpecificVersionRented('GFRIEND', 'Japan', cleanStart, cleanEnd);
+          } else {
+            gfriendVer3Rented++;
+            markSpecificVersionRented('GFRIEND', 'Ver. 3', cleanStart, cleanEnd);
+          }
         }
-        if (order.item.includes('IVE')) {
-          if (order.item.includes('Ver. 2')) { iveVer2Rented++; markSpecificVersionRented('IVE', 'Ver. 2', cleanStart, cleanEnd); }
-          else { iveVer1Rented++; markSpecificVersionRented('IVE', 'Ver. 1', cleanStart, cleanEnd); }
+        if (normItem.includes('IVE')) {
+          if (normItem.includes('Ver.2')) {
+            iveVer2Rented++;
+            markSpecificVersionRented('IVE', 'Ver. 2', cleanStart, cleanEnd);
+          } else {
+            iveVer1Rented++;
+            markSpecificVersionRented('IVE', 'Ver. 1', cleanStart, cleanEnd);
+          }
         }
+
         lightstickList.forEach(item => {
           if (!item.name.includes('aespa') && !item.name.includes('GFRIEND') && !item.name.includes('IVE')) {
-            if (order.item.includes(item.name)) {
-              singleStickRentedCounts[item.name] = (singleStickRentedCounts[item.name] || 0) + 1;
-              markAsRented(item.name, cleanStart, cleanEnd);
+            if (orderMatchesLightstick(order.item, item.name)) {
+              const cardName = item.name.replace(/\s+Ver\.\s*\d+$/i, '').trim();
+              singleStickRentedCounts[cardName] = (singleStickRentedCounts[cardName] || 0) + 1;
+              markAsRented(cardName, cleanStart, cleanEnd);
             }
           }
         });
@@ -887,10 +1370,12 @@
           if (stockBadge) stockBadge.innerText = `庫存：${Math.max(0, totalStock - rentedCount)}`;
         }
       });
+
       updateMultiVersionBadgeVisibility('aespa', aespaCurrentIndex, aespaVersionNames);
       updateMultiVersionBadgeVisibility('GFRIEND', gfriendCurrentIndex, gfriendVersionNames);
       updateMultiVersionBadgeVisibility('IVE', iveCurrentIndex, iveVersionNames);
     }
+
     function addPhoneRentedBanner(model, startDate, endDate) {
       const containerId = (model === 'S25U') ? 'phone-rented-banners-s25u' : 'phone-rented-banners-s24u';
       const container = document.getElementById(containerId);
@@ -900,6 +1385,7 @@
       banner.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> ${formatDateToFriendly(startDate)} ~ ${formatDateToFriendly(endDate)}`;
       container.appendChild(banner);
     }
+
     function markAsRented(lightstickName, startDate, endDate) {
       document.querySelectorAll('#lightsticks-grid > div').forEach(card => {
         if (card.getAttribute('data-name') === lightstickName) {
@@ -921,6 +1407,7 @@
         }
       });
     }
+
     function markSpecificVersionRented(lightstickName, versionName, startDate, endDate) {
       document.querySelectorAll('#lightsticks-grid > div').forEach(card => {
         if (card.getAttribute('data-name') === lightstickName) {
@@ -945,6 +1432,7 @@
         }
       });
     }
+
     function updateMultiVersionBadgeVisibility(lightstickName, currentIndex, versionNames) {
       document.querySelectorAll('#lightsticks-grid > div').forEach(card => {
         if (card.getAttribute('data-name') === lightstickName) {
@@ -955,12 +1443,14 @@
         }
       });
     }
+
     function selectPhoneOnly(model = 'S24U') {
       const modelSelect = document.getElementById('selectedPhoneModel');
       if (modelSelect) modelSelect.value = model;
       switchMode('phone');
       document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
     }
+
     function isDateOverlap(start1, end1, start2, end2) {
       return (start1 <= end2) && (end1 >= start2);
     }
@@ -985,7 +1475,11 @@
       const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
       const startInput = document.getElementById('startDate');
       const endInput = document.getElementById('endDate');
-      if (startInput.value && startInput.value < todayStr) { alert('⚠️ 租借開始日期不得早於今天！'); startInput.value = todayStr; return; }
+      if (startInput.value && startInput.value < todayStr) {
+        alert('⚠️ 租借開始日期不得早於今天！');
+        startInput.value = todayStr;
+        return;
+      }
       if (startInput.value) {
         endInput.setAttribute('min', startInput.value);
         if (!endInput.value || endInput.value < startInput.value) endInput.value = startInput.value;
@@ -993,13 +1487,19 @@
       validateAndCalculate();
       fetchRentedStatus();
     }
+
     function onEndDateChange() {
       const startInput = document.getElementById('startDate');
       const endInput = document.getElementById('endDate');
-      if (startInput.value && endInput.value && endInput.value < startInput.value) { alert('⚠️ 歸還日期不得早於租借開始日期！請重新選擇。'); endInput.value = startInput.value; return; }
+      if (startInput.value && endInput.value && endInput.value < startInput.value) {
+        alert('⚠️ 歸還日期不得早於租借開始日期！請重新選擇。');
+        endInput.value = startInput.value;
+        return;
+      }
       validateAndCalculate();
       fetchRentedStatus();
     }
+
     function getSelectedLightstickName(sel) {
       if (!sel || sel.selectedIndex < 0) return '';
       const option = sel.options[sel.selectedIndex];
@@ -1008,6 +1508,7 @@
       if (option.value === '' && option.dataset.placeholder === 'true') return '__EMPTY__';
       return option.dataset.lightstickName || option.text.split(' (')[0].trim();
     }
+
     function restoreLightstickSelection(sel, name) {
       if (!sel) return;
       if (name === '__NONE__') { sel.value = '0'; return; }
@@ -1018,11 +1519,13 @@
       }
       sel.value = '';
     }
+
     function initLightstickSelects() {
       const isCombo = (currentMode === 'combo');
       const selectIds = ['selectedLightstick1', 'selectedLightstick2', 'selectedLightstick3'];
       const previousSelections = {};
       selectIds.forEach(id => { previousSelections[id] = getSelectedLightstickName(document.getElementById(id)); });
+
       selectIds.forEach((id, index) => {
         const sel = document.getElementById(id);
         if (!sel) return;
@@ -1042,6 +1545,7 @@
         sel.dataset.initialized = 'true';
       });
     }
+
     function validateAndCalculate() {
       const startVal = document.getElementById('startDate').value;
       const endVal = document.getElementById('endDate').value;
@@ -1055,12 +1559,22 @@
       if (startVal && endVal && endVal >= startVal) {
         (cloudOrders || []).forEach(order => {
           if (order.start && order.end && isDateOverlap(startVal, endVal, order.start, order.end)) {
-            lightstickList.forEach(ls => { if ((order.item || '').includes(ls.name)) stickCounts[ls.name] = (stickCounts[ls.name] || 0) + 1; });
+            lightstickList.forEach(ls => {
+              if (orderMatchesLightstick(order.item, ls.name)) {
+                stickCounts[ls.name] = (stickCounts[ls.name] || 0) + 1;
+              }
+            });
           }
         });
       }
-      const versionLimits = { "aespa Ver. 1": 1, "aespa Ver. 2": 1, "GFRIEND Ver. 3": 1, "GFRIEND Japan": 1, "IVE Ver. 1": 1, "IVE Ver. 2": 1 };
-      const multiStockSticks = new Set(["TWICE", "BLACKPINK", "BOYNEXTDOOR", "LE SSERAFIM"]);
+
+      const versionLimits = {
+        "aespa Ver. 1": 1, "aespa Ver. 2": 1,
+        "GFRIEND Ver. 3": 1, "GFRIEND Japan": 1,
+        "IVE Ver. 1": 1, "IVE Ver. 2": 1
+      };
+      const multiStockSticks = new Set(["TWICE Ver. 3", "BLACKPINK Ver. 2", "BOYNEXTDOOR", "LE SSERAFIM"]);
+
       selectIds.forEach((id, index) => {
         const sel = document.getElementById(id);
         if (!sel) return;
@@ -1081,29 +1595,39 @@
           if (occupied >= itemLimit && getSelectedLightstickName(sel) !== name) sel.remove(i);
         }
       });
+
       calculatePrice();
     }
+
     function handleLightstickCardClick(keyword) {
       let targetCard = null;
-      document.querySelectorAll('#lightsticks-grid > div').forEach(card => { if (card.getAttribute('data-name') === keyword) targetCard = card; });
+      document.querySelectorAll('#lightsticks-grid > div').forEach(card => {
+        if (card.getAttribute('data-name') === keyword) targetCard = card;
+      });
       if (targetCard) {
         const visibleBadges = Array.from(targetCard.querySelectorAll('.rented-badge')).filter(b => b.style.opacity !== '0' && b.style.visibility !== 'hidden');
         if (visibleBadges.length > 0) {
           visibleBadges.forEach(b => {
             b.style.transition = 'opacity 0.4s ease, visibility 0.4s ease';
-            b.style.opacity = '0'; b.style.visibility = 'hidden'; b.style.pointerEvents = 'none';
+            b.style.opacity = '0';
+            b.style.visibility = 'hidden';
+            b.style.pointerEvents = 'none';
           });
           return;
         }
       }
       selectLightstick(keyword);
     }
+
     function selectLightstick(keyword) {
       switchMode('lightstick');
       const select1 = document.getElementById('selectedLightstick1');
       for (let i = 0; i < select1.options.length; i++) {
         const optText = select1.options[i].text.split(' (')[0].trim();
-        if (optText === keyword || select1.options[i].text.includes(keyword)) { select1.selectedIndex = i; break; }
+        if (optText === keyword || optText.startsWith(keyword + ' ')) {
+          select1.selectedIndex = i;
+          break;
+        }
       }
       document.getElementById('moreLightsticksCheck').checked = false;
       toggleMoreLightsticks();
@@ -1111,31 +1635,45 @@
       document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
     }
 
-    let aespaCurrentIndex = 0; const aespaVersionNames = ["Ver. 1", "Ver. 2"];
+    let aespaCurrentIndex = 0;
+    const aespaVersionNames = ["Ver. 1", "Ver. 2"];
     function slideAespa(direction) {
       aespaCurrentIndex = (aespaCurrentIndex + direction + aespaVersionNames.length) % aespaVersionNames.length;
       document.getElementById('aespa-track').style.transform = `translateX(-${aespaCurrentIndex * 50}%)`;
       document.getElementById('aespa-version-text').innerText = aespaVersionNames[aespaCurrentIndex];
       const card = document.querySelector('[data-name="aespa"]');
-      if (card) { card.querySelector('.stock-badge-ver1').style.display = (aespaCurrentIndex === 0) ? 'inline-block' : 'none'; card.querySelector('.stock-badge-ver2').style.display = (aespaCurrentIndex === 1) ? 'inline-block' : 'none'; }
+      if (card) {
+        card.querySelector('.stock-badge-ver1').style.display = (aespaCurrentIndex === 0) ? 'inline-block' : 'none';
+        card.querySelector('.stock-badge-ver2').style.display = (aespaCurrentIndex === 1) ? 'inline-block' : 'none';
+      }
       updateMultiVersionBadgeVisibility('aespa', aespaCurrentIndex, aespaVersionNames);
     }
-    let gfriendCurrentIndex = 0; const gfriendVersionNames = ["Ver. 3", "Japan"];
+
+    let gfriendCurrentIndex = 0;
+    const gfriendVersionNames = ["Ver. 3", "Japan"];
     function slideGfriend(direction) {
       gfriendCurrentIndex = (gfriendCurrentIndex + direction + gfriendVersionNames.length) % gfriendVersionNames.length;
       document.getElementById('gfriend-track').style.transform = `translateX(-${gfriendCurrentIndex * 50}%)`;
       document.getElementById('gfriend-version-text').innerText = gfriendVersionNames[gfriendCurrentIndex];
       const card = document.querySelector('[data-name="GFRIEND"]');
-      if (card) { card.querySelector('.stock-badge-ver1').style.display = (gfriendCurrentIndex === 0) ? 'inline-block' : 'none'; card.querySelector('.stock-badge-ver2').style.display = (gfriendCurrentIndex === 1) ? 'inline-block' : 'none'; }
+      if (card) {
+        card.querySelector('.stock-badge-ver1').style.display = (gfriendCurrentIndex === 0) ? 'inline-block' : 'none';
+        card.querySelector('.stock-badge-ver2').style.display = (gfriendCurrentIndex === 1) ? 'inline-block' : 'none';
+      }
       updateMultiVersionBadgeVisibility('GFRIEND', gfriendCurrentIndex, gfriendVersionNames);
     }
-    let iveCurrentIndex = 0; const iveVersionNames = ["Ver. 1", "Ver. 2"];
+
+    let iveCurrentIndex = 0;
+    const iveVersionNames = ["Ver. 1", "Ver. 2"];
     function slideIve(direction) {
       iveCurrentIndex = (iveCurrentIndex + direction + iveVersionNames.length) % iveVersionNames.length;
       document.getElementById('ive-track').style.transform = `translateX(-${iveCurrentIndex * 50}%)`;
       document.getElementById('ive-version-text').innerText = iveVersionNames[iveCurrentIndex];
       const card = document.querySelector('[data-name="IVE"]');
-      if (card) { card.querySelector('.stock-badge-ver1').style.display = (iveCurrentIndex === 0) ? 'inline-block' : 'none'; card.querySelector('.stock-badge-ver2').style.display = (iveCurrentIndex === 1) ? 'inline-block' : 'none'; }
+      if (card) {
+        card.querySelector('.stock-badge-ver1').style.display = (iveCurrentIndex === 0) ? 'inline-block' : 'none';
+        card.querySelector('.stock-badge-ver2').style.display = (iveCurrentIndex === 1) ? 'inline-block' : 'none';
+      }
       updateMultiVersionBadgeVisibility('IVE', iveCurrentIndex, iveVersionNames);
     }
 
@@ -1143,10 +1681,12 @@
       const model = document.getElementById('selectedPhoneModel') ? document.getElementById('selectedPhoneModel').value : 'S24U';
       return (model === 'S25U') ? 600 : 550;
     }
+
     function getPhoneDepositConfig() {
       const model = document.getElementById('selectedPhoneModel') ? document.getElementById('selectedPhoneModel').value : 'S24U';
       return (model === 'S25U') ? { idCard: 4000, noId: 40000 } : { idCard: 3000, noId: 30000 };
     }
+
     function updateDepositOptionLabels() {
       const depSelect = document.getElementById('depositOption');
       if (!depSelect) return;
@@ -1160,13 +1700,18 @@
       const isChecked = document.getElementById('moreLightsticksCheck').checked;
       const container = document.getElementById('extraLightsticksContainer');
       if (isChecked) container.classList.remove('hidden');
-      else { container.classList.add('hidden'); document.getElementById('selectedLightstick3').value = "0"; }
+      else {
+        container.classList.add('hidden');
+        document.getElementById('selectedLightstick3').value = "0";
+      }
       calculatePrice();
     }
+
     function switchMode(mode) {
       currentMode = mode;
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
       document.getElementById(`tab-${mode}`).classList.add('active');
+
       const phoneModelBox = document.getElementById('phone-model-selection');
       const lsBox = document.getElementById('lightstick-selection');
       const depositContainer = document.getElementById('deposit-selection-container');
@@ -1175,19 +1720,56 @@
       const nameInput = document.getElementById('custName');
       const lineReqMark = document.getElementById('lineRequiredMark');
       const lineInput = document.getElementById('lineId');
+      const lineNameReqMark = document.getElementById('lineNameRequiredMark');
+      const lineNameInput = document.getElementById('lineName');
+
       validateAndCalculate();
+
       if (mode === 'combo') {
-        phoneModelBox.style.display = 'block'; lsBox.style.display = 'block'; depositContainer.style.display = 'block'; rowDays.style.display = 'flex';
-        nameContainer.style.display = 'block'; nameInput.required = true; lineReqMark.style.display = 'inline'; lineInput.required = true; lineInput.placeholder = '請輸入您的 LINE ID';
+        phoneModelBox.style.display = 'block';
+        lsBox.style.display = 'block';
+        depositContainer.style.display = 'block';
+        rowDays.style.display = 'flex';
+        nameContainer.style.display = 'block';
+        nameInput.required = true;
+        lineReqMark.style.display = 'inline';
+        lineInput.required = true;
+        lineInput.placeholder = '請輸入您的 LINE ID';
+        lineNameReqMark.style.display = 'inline';
+        lineNameInput.required = true;
+        lineNameInput.placeholder = '請輸入您的 LINE 顯示名稱';
       } else if (mode === 'phone') {
-        phoneModelBox.style.display = 'block'; lsBox.style.display = 'none'; depositContainer.style.display = 'block'; rowDays.style.display = 'flex';
-        nameContainer.style.display = 'block'; nameInput.required = true; lineReqMark.style.display = 'inline'; lineInput.required = true; lineInput.placeholder = '請輸入您的 LINE ID';
+        phoneModelBox.style.display = 'block';
+        lsBox.style.display = 'none';
+        depositContainer.style.display = 'block';
+        rowDays.style.display = 'flex';
+        nameContainer.style.display = 'block';
+        nameInput.required = true;
+        lineReqMark.style.display = 'inline';
+        lineInput.required = true;
+        lineInput.placeholder = '請輸入您的 LINE ID';
+        lineNameReqMark.style.display = 'inline';
+        lineNameInput.required = true;
+        lineNameInput.placeholder = '請輸入您的 LINE 顯示名稱';
       } else if (mode === 'lightstick') {
-        phoneModelBox.style.display = 'none'; lsBox.style.display = 'block'; depositContainer.style.display = 'none'; rowDays.style.display = 'none';
-        nameContainer.style.display = 'none'; nameInput.required = false; nameInput.value = ''; lineReqMark.style.display = 'none'; lineInput.required = false; lineInput.placeholder = '請輸入您的 LINE ID (選填)';
+        phoneModelBox.style.display = 'none';
+        lsBox.style.display = 'block';
+        depositContainer.style.display = 'none';
+        rowDays.style.display = 'none';
+        nameContainer.style.display = 'none';
+        nameInput.required = false;
+        nameInput.value = '';
+        lineReqMark.style.display = 'none';
+        lineInput.required = false;
+        lineInput.placeholder = '請輸入您的 LINE ID (選填)';
+        lineNameReqMark.style.display = 'none';
+        lineNameInput.required = false;
+        lineNameInput.placeholder = '請輸入您的 LINE 顯示名稱 (選填)';
       }
+
       calculatePrice();
     }
+
     function calculatePrice() {
       updateDepositOptionLabels();
       const startDateVal = document.getElementById('startDate').value;
@@ -1198,28 +1780,42 @@
       const base1 = parseInt(document.getElementById('selectedLightstick1').value) || 0;
       const base2 = isMoreChecked ? (parseInt(document.getElementById('selectedLightstick2').value) || 0) : 0;
       const base3 = isMoreChecked ? (parseInt(document.getElementById('selectedLightstick3').value) || 0) : 0;
+
       let countLs = 0, totalLsPrice = 0;
       if (currentMode !== 'phone') {
         if (base1 > 0) { countLs++; totalLsPrice += base1; }
-        if (isMoreChecked) { if (base2 > 0) { countLs++; totalLsPrice += base2; } if (base3 > 0) { countLs++; totalLsPrice += base3; } }
+        if (isMoreChecked) {
+          if (base2 > 0) { countLs++; totalLsPrice += base2; }
+          if (base3 > 0) { countLs++; totalLsPrice += base3; }
+        }
       }
+
       const finalLsPrice = currentMode === 'combo' ? Math.max(0, totalLsPrice - (countLs * 100)) : totalLsPrice;
       const totalDepositLs = countLs * 1000;
+
       let days = 0;
       if (startDateVal && endDateVal && end >= start) {
         const rawDays = Math.round(Math.abs(end - start) / (1000 * 60 * 60 * 24));
         days = (rawDays <= 1) ? 1 : rawDays;
       }
+
       const dailyRate = getPhoneDailyRate();
       const phoneRentTotal = (days > 0 ? days * dailyRate : 0);
-      if (currentMode === 'combo' || currentMode === 'phone') document.getElementById('rentalDays').innerText = `${days} 天 (${days}天 × $${dailyRate} = $${phoneRentTotal.toLocaleString()}元)`;
-      else document.getElementById('rentalDays').innerText = `${days} 天`;
+
+      if (currentMode === 'combo' || currentMode === 'phone') {
+        document.getElementById('rentalDays').innerText = `${days} 天 (${days}天 × $${dailyRate} = $${phoneRentTotal.toLocaleString()}元)`;
+      } else {
+        document.getElementById('rentalDays').innerText = `${days} 天`;
+      }
+
       const total = currentMode === 'combo' ? (phoneRentTotal + finalLsPrice) : (currentMode === 'phone' ? phoneRentTotal : totalLsPrice);
       document.getElementById('totalRent').innerText = `NT$ ${total.toLocaleString()}`;
+
       const phoneDep = getPhoneDepositConfig();
       const depositText = document.getElementById('deposit');
-      if (currentMode === 'lightstick') depositText.innerText = `NT$ ${totalDepositLs.toLocaleString()} (手燈押金)`;
-      else if (depOpt === 'ID_CARD') {
+      if (currentMode === 'lightstick') {
+        depositText.innerText = `NT$ ${totalDepositLs.toLocaleString()} (手燈押金)`;
+      } else if (depOpt === 'ID_CARD') {
         const idText = `NT$ ${phoneDep.idCard.toLocaleString()} ＋ 證件`;
         depositText.innerText = (currentMode === 'combo' && countLs > 0) ? `${idText} + 手燈押金 NT$ ${totalDepositLs.toLocaleString()}` : idText;
       } else {
@@ -1231,20 +1827,46 @@
     async function handleFormSubmit(event) {
       event.preventDefault();
       if (isSubmitting) return;
+
       const isMultiRentChecked = document.getElementById('moreLightsticksCheck').checked;
       const lightstick1 = getSelectedLightstickName(document.getElementById('selectedLightstick1'));
       const lightstick2 = getSelectedLightstickName(document.getElementById('selectedLightstick2'));
       const lightstick3 = getSelectedLightstickName(document.getElementById('selectedLightstick3'));
       const selectedPhone = document.getElementById('selectedPhoneModel') ? document.getElementById('selectedPhoneModel').value : 'S24U';
+
       const showWarningModal = (title, message) => {
         const warningModal = document.createElement('div');
         warningModal.className = 'fixed inset-0 bg-[#23466B]/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in';
         warningModal.innerHTML = `<div class="ios-glass rounded-[28px] max-w-md w-full p-6 shadow-2xl space-y-4 text-center font-bold"><h3 class="text-xl font-black text-[#23466B]">${title}</h3><p class="text-xs text-stone-900 leading-relaxed">${message}</p><div class="pt-2"><button onclick="this.closest('.fixed').remove()" class="w-full bg-[#23466B] text-white py-3 rounded-2xl text-xs hover:bg-[#1a3552] transition font-black shadow-md">我知道了</button></div></div>`;
         document.body.appendChild(warningModal);
       };
-      if (currentMode !== 'phone' && isMultiRentChecked && (!lightstick2 || lightstick2 === '__NONE__' || lightstick2 === '__EMPTY__')) {
-        showWarningModal('⚠️ 請選擇手燈款式', '您已勾選「租借一支以上」，請務必選擇第二隻手燈款式！'); return;
+
+      const socialPlatform = document.getElementById('socialPlatform').value;
+      const socialIdRaw = document.getElementById('socialId').value.trim();
+      const lineIdRaw = document.getElementById('lineId').value.trim();
+      const lineNameRaw = document.getElementById('lineName').value.trim();
+
+      if (!socialIdRaw) {
+        showWarningModal('⚠️ 請填寫社群帳號', `請輸入您的 ${socialPlatform} 帳號名稱！`);
+        return;
       }
+
+      if (currentMode !== 'lightstick') {
+        if (!lineIdRaw) {
+          showWarningModal('⚠️ 請填寫 LINE ID', '租借手機者必填 LINE ID，請輸入後再送出！');
+          return;
+        }
+        if (!lineNameRaw) {
+          showWarningModal('⚠️ 請填寫 LINE 名稱', '租借手機者必填 LINE 名稱，請輸入後再送出！');
+          return;
+        }
+      }
+
+      if (currentMode !== 'phone' && isMultiRentChecked && (!lightstick2 || lightstick2 === '__NONE__' || lightstick2 === '__EMPTY__')) {
+        showWarningModal('⚠️ 請選擇手燈款式', '您已勾選「租借一支以上」，請務必選擇第二隻手燈款式！');
+        return;
+      }
+
       if (currentMode !== 'phone') {
         const selectedList = [];
         if (lightstick1 && lightstick1 !== '__NONE__' && lightstick1 !== '__EMPTY__') selectedList.push(lightstick1);
@@ -1252,15 +1874,23 @@
           if (lightstick2 && lightstick2 !== '__NONE__' && lightstick2 !== '__EMPTY__') selectedList.push(lightstick2);
           if (lightstick3 && lightstick3 !== '__NONE__' && lightstick3 !== '__EMPTY__') selectedList.push(lightstick3);
         }
-        const versionLimits = { "aespa Ver. 1": 1, "aespa Ver. 2": 1, "GFRIEND Ver. 3": 1, "GFRIEND Japan": 1, "IVE Ver. 1": 1, "IVE Ver. 2": 1 };
-        const multiStockSticks = new Set(["TWICE", "BLACKPINK", "BOYNEXTDOOR", "LE SSERAFIM"]);
+        const versionLimits = {
+          "aespa Ver. 1": 1, "aespa Ver. 2": 1,
+          "GFRIEND Ver. 3": 1, "GFRIEND Japan": 1,
+          "IVE Ver. 1": 1, "IVE Ver. 2": 1
+        };
+        const multiStockSticks = new Set(["TWICE Ver. 3", "BLACKPINK Ver. 2", "BOYNEXTDOOR", "LE SSERAFIM"]);
         const countMap = {};
         for (const item of selectedList) {
           countMap[item] = (countMap[item] || 0) + 1;
           const limit = versionLimits[item] !== undefined ? versionLimits[item] : (multiStockSticks.has(item) ? 2 : 1);
-          if (countMap[item] > limit) { showWarningModal('⚠️ 庫存不足', `⚠️ ${item} 庫存不足(最多可租借 ${limit} 支)，無法重複選擇！`); return; }
+          if (countMap[item] > limit) {
+            showWarningModal('⚠️ 庫存不足', `⚠️ ${item} 庫存不足(最多可租借 ${limit} 支)，無法重複選擇！`);
+            return;
+          }
         }
       }
+
       const today = new Date();
       const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
       const start = document.getElementById('startDate').value, end = document.getElementById('endDate').value;
@@ -1268,39 +1898,68 @@
       if (end < start) { alert('⚠️ 歸還日期不得早於租借開始日期！'); return; }
 
       const name = (currentMode === 'lightstick') ? '（單租手燈免填）' : (document.getElementById('custName').value || '未填');
-      const social = document.getElementById('socialId').value, line = document.getElementById('lineId').value || '未填', remarks = document.getElementById('remarks').value || '無';
-      const total = document.getElementById('totalRent').innerText, deposit = document.getElementById('deposit').innerText;
+      const social = `${socialPlatform}: ${socialIdRaw}`;
+
+      let lineCombined = '未填';
+      if (lineIdRaw && lineNameRaw) lineCombined = `ID: ${lineIdRaw} / 名稱: ${lineNameRaw}`;
+      else if (lineIdRaw) lineCombined = `ID: ${lineIdRaw}`;
+      else if (lineNameRaw) lineCombined = `名稱: ${lineNameRaw}`;
+
+      const remarks = document.getElementById('remarks').value || '無';
+      const total = document.getElementById('totalRent').innerText;
+      const deposit = document.getElementById('deposit').innerText;
+
       let modeTitle = '手機 + 手燈', itemDesc = '';
       const ls1Select = document.getElementById('selectedLightstick1');
-      let lsSummary = ls1Select.selectedIndex > 0 ? ls1Select.options[ls1Select.selectedIndex].text.split(' (')[0].trim() : '';
+      let lsSummary = ls1Select.selectedIndex > 0 ? normalizeVersionStr(ls1Select.options[ls1Select.selectedIndex].text.split(' (')[0]) : '';
       if (document.getElementById('moreLightsticksCheck').checked) {
         const ls2Select = document.getElementById('selectedLightstick2');
-        const ls2Text = ls2Select.selectedIndex > 0 ? ls2Select.options[ls2Select.selectedIndex].text.split(' (')[0].trim() : '';
+        const ls2Text = ls2Select.selectedIndex > 0 ? normalizeVersionStr(ls2Select.options[ls2Select.selectedIndex].text.split(' (')[0]) : '';
         if (ls2Text) lsSummary += ` + ${ls2Text}`;
         const ls3Select = document.getElementById('selectedLightstick3');
         if (ls3Select.value !== "0" && ls3Select.selectedIndex > 0) {
-          const ls3Text = ls3Select.options[ls3Select.selectedIndex].text.split(' (')[0].trim();
+          const ls3Text = normalizeVersionStr(ls3Select.options[ls3Select.selectedIndex].text.split(' (')[0]);
           if (ls3Text) lsSummary += ` + ${ls3Text}`;
         }
       }
+
       if (currentMode === 'phone') { modeTitle = '手機'; itemDesc = selectedPhone; }
       else if (currentMode === 'lightstick') { modeTitle = '手燈'; itemDesc = lsSummary; }
       else itemDesc = `${selectedPhone} + ${lsSummary}`;
 
-      const payload = { mode: modeTitle, start, end, item: itemDesc, total, deposit, depositOption: document.getElementById('depositOption').value, name, social, line, remarks };
+      const payload = {
+        mode: modeTitle,
+        start,
+        end,
+        item: itemDesc,
+        total,
+        deposit,
+        depositOption: document.getElementById('depositOption').value,
+        name,
+        social,
+        line: lineCombined,
+        remarks
+      };
+
       const payloadFingerprint = JSON.stringify(payload);
       if (!activeSubmissionId || activeSubmissionFingerprint !== payloadFingerprint) {
         activeSubmissionId = makeSubmissionId();
         activeSubmissionFingerprint = payloadFingerprint;
       }
       payload.requestId = activeSubmissionId;
-      setSubmitPending(true);
 
+      setSubmitPending(true);
       try {
-        const postResponse = await fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const postResponse = await fetch(scriptURL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
         const result = await postResponse.json();
         if (result.result !== 'success') {
-          setSubmitPending(false); activeSubmissionId = ''; activeSubmissionFingerprint = '';
+          setSubmitPending(false);
+          activeSubmissionId = '';
+          activeSubmissionFingerprint = '';
           const errorModal = document.createElement('div');
           errorModal.className = 'fixed inset-0 bg-[#23466B]/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in';
           errorModal.innerHTML = `<div class="ios-glass rounded-[28px] max-w-md w-full p-6 shadow-2xl space-y-4 text-center font-bold"><h3 class="text-xl font-black text-[#23466B]">檔期已被預約</h3><div class="space-y-1"><p class="text-xs text-stone-900 leading-relaxed">${escapeHtml(result.error || '您選擇的手機或手燈在該檔期已被其他客人預約！')}</p><p class="text-xs text-stone-600 leading-relaxed pt-1">請嘗試更換其他檔期或聯繫 rayeonzz 確認。</p></div><div class="pt-2"><button onclick="this.closest('.fixed').remove()" class="w-full bg-[#23466B] text-white py-3 rounded-2xl text-xs hover:bg-[#1a3552] transition font-black shadow-md">我知道了</button></div></div>`;
@@ -1314,21 +1973,33 @@
         return;
       }
 
-      const message = `【 rayeonzz 演唱會租借預約單 】\n預約類型：${modeTitle}\n租借期間：${start} ~ ${end}\n租借項目：${itemDesc}\n預估總額：${total}\n押金方案：${deposit}\n姓名：${name}\nIG / Threads：${social}\nLINE ID：${line}\n備註：${remarks}\n\n-----------------------------------\n請將此預約明細截圖或貼上發送給 rayeonzz 完成預約確認！`;
+      const message = `【 rayeonzz 演唱會租借預約單 】\n預約類型：${modeTitle}\n租借期間：${start} ~ ${end}\n租借項目：${itemDesc}\n預估總額：${total}\n押金方案：${deposit}\n姓名：${name}\n社群帳號：${social}\nLINE ID：${lineIdRaw || '未填'}\nLINE 名稱：${lineNameRaw || '未填'}\n備註：${remarks}\n\n-----------------------------------\n請將此預約明細截圖或貼上發送給 rayeonzz 完成預約確認！`;
+
       setSubmitPending(false);
       let copiedToClipboard = false;
-      try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(message); copiedToClipboard = true; } } catch (e) {}
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(message);
+          copiedToClipboard = true;
+        }
+      } catch (e) {}
+
       const successMsgBox = document.getElementById('inlineSuccessMessage');
       const submitBtn = document.getElementById('submitBtn');
       if (successMsgBox) {
         successMsgBox.classList.remove('hidden');
         const successCopyText = successMsgBox.querySelector('p');
-        if (successCopyText) successCopyText.innerText = copiedToClipboard ? '預約明細已自動複製！請點擊下方按鈕開啟 LINE，並貼上明細傳送至聊天室。' : '此瀏覽器無法自動複製QQ!請使用下方的「複製預約明細」按鈕；若仍無法複製，請長按明細文字選取並複製。';
+        if (successCopyText) {
+          successCopyText.innerText = copiedToClipboard
+            ? '預約明細已自動複製！請點擊下方按鈕開啟 LINE，並貼上明細傳送至聊天室。'
+            : '此瀏覽器無法自動複製QQ!請使用下方的「複製預約明細」按鈕；若仍無法複製，請長按明細文字選取並複製。';
+        }
         const detailsBox = document.getElementById('reservationDetailsText');
         if (detailsBox) detailsBox.value = message;
         if (submitBtn) submitBtn.style.display = 'none';
         successMsgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
+
       const modalBg = document.createElement('div');
       modalBg.className = 'fixed inset-0 bg-[#23466B]/50 backdrop-blur-sm z-50 flex items-center justify-center p-4';
       modalBg.innerHTML = `<div class="ios-glass rounded-[28px] max-w-md w-full p-6 shadow-2xl space-y-4 text-center font-bold"><h3 class="text-xl font-black text-[#23466B]">預約資料已成功送出！</h3>${copiedToClipboard ? `<p class="text-sm text-stone-900 leading-relaxed">預約明細已複製 <br> 請開啟 LINE 並貼上傳送給 rayeonzz</p>` : `<p class="text-sm text-red-600 font-black leading-relaxed">自動複製未成功</p><p class="text-xs text-stone-700 font-bold leading-relaxed">請關閉此視窗，使用頁面上的「複製預約明細」按鈕</p>`}<div class="flex gap-3 pt-2"><button id="customAlertConfirm" type="button" class="flex-1 bg-stone-200 text-stone-700 py-3 rounded-2xl text-xs font-bold">關閉視窗</button><a href="https://lin.ee/PfuiYiA" target="_blank" rel="noopener noreferrer" id="customAlertLine" class="flex-1 bg-[#23466B] text-white py-3 rounded-2xl text-xs font-black flex items-center justify-center no-underline">開啟 LINE</a></div></div>`;
@@ -1343,55 +2014,97 @@
       document.getElementById('adminPassword').value = '';
       document.getElementById('adminAuth').classList.remove('hidden');
       document.getElementById('adminContent').classList.add('hidden');
-      if (adminSessionToken) fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'adminLogout', adminToken: adminSessionToken }) }).catch(() => {});
-      adminSessionToken = ''; cloudOrders = [];
+      if (adminSessionToken) {
+        fetch(scriptURL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'adminLogout', adminToken: adminSessionToken })
+        }).catch(() => {});
+      }
+      adminSessionToken = '';
+      cloudOrders = [];
     }
+
     function checkAdminPass() {
       const passwordInput = document.getElementById('adminPassword').value, loginBtn = document.getElementById('loginBtn');
       if (!passwordInput) { alert('請輸入密碼！'); return; }
-      loginBtn.innerText = '驗證中...'; loginBtn.disabled = true;
-      fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'adminLogin', password: passwordInput }) })
-        .then(r => r.json()).then(data => {
-          loginBtn.innerText = '登入後台'; loginBtn.disabled = false;
-          if (data.result === 'success' && data.token) {
-            adminSessionToken = data.token;
-            document.getElementById('adminAuth').classList.add('hidden');
-            document.getElementById('adminContent').classList.remove('hidden');
-            loadOrders();
-          } else alert('⚠️ 密碼錯誤！');
-        }).catch(err => { loginBtn.innerText = '登入後台'; loginBtn.disabled = false; alert('連線驗證失敗，請稍後再試：' + err); });
+      loginBtn.innerText = '驗證中...';
+      loginBtn.disabled = true;
+      fetch(scriptURL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'adminLogin', password: passwordInput })
+      }).then(r => r.json()).then(data => {
+        loginBtn.innerText = '登入後台';
+        loginBtn.disabled = false;
+        if (data.result === 'success' && data.token) {
+          adminSessionToken = data.token;
+          document.getElementById('adminAuth').classList.add('hidden');
+          document.getElementById('adminContent').classList.remove('hidden');
+          loadOrders();
+        } else alert('⚠️ 密碼錯誤！');
+      }).catch(err => {
+        loginBtn.innerText = '登入後台';
+        loginBtn.disabled = false;
+        alert('連線驗證失敗，請稍後再試：' + err);
+      });
     }
+
     function loadOrders() {
       const listEl = document.getElementById('orderList');
-      if (!adminSessionToken) { listEl.innerHTML = '<p class="text-red-500 text-center py-6">管理員登入已失效，請重新登入。</p>'; return; }
+      if (!adminSessionToken) {
+        listEl.innerHTML = '<p class="text-red-500 text-center py-6">管理員登入已失效，請重新登入。</p>';
+        return;
+      }
       listEl.innerHTML = '<p class="text-stone-500 text-center py-6">正在從雲端讀取預約單...</p>';
-      fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'adminOrders', adminToken: adminSessionToken }) })
-        .then(r => r.json()).then(data => {
-          if (data.result === 'success' && Array.isArray(data.orders)) { cloudOrders = data.orders; renderAdminOrdersList(cloudOrders); }
-          else {
-            if (data.error && /登入|驗證|權限|失效/.test(data.error)) { adminSessionToken = ''; document.getElementById('adminAuth').classList.remove('hidden'); document.getElementById('adminContent').classList.add('hidden'); alert('管理員登入已失效，請重新登入。'); }
-            listEl.innerHTML = '<p class="text-red-500 text-center py-6">讀取雲端資料失敗：' + escapeHtml(data.error || '請稍後再試') + '</p>';
+      fetch(scriptURL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'adminOrders', adminToken: adminSessionToken })
+      }).then(r => r.json()).then(data => {
+        if (data.result === 'success' && Array.isArray(data.orders)) {
+          cloudOrders = data.orders;
+          renderAdminOrdersList(cloudOrders);
+        } else {
+          if (data.error && /登入|驗證|權限|失效/.test(data.error)) {
+            adminSessionToken = '';
+            document.getElementById('adminAuth').classList.remove('hidden');
+            document.getElementById('adminContent').classList.add('hidden');
+            alert('管理員登入已失效，請重新登入。');
           }
-        }).catch(() => { listEl.innerHTML = '<p class="text-red-500 text-center py-6">連線錯誤，請稍後再試。</p>'; });
+          listEl.innerHTML = '<p class="text-red-500 text-center py-6">讀取雲端資料失敗：' + escapeHtml(data.error || '請稍後再試') + '</p>';
+        }
+      }).catch(() => {
+        listEl.innerHTML = '<p class="text-red-500 text-center py-6">連線錯誤，請稍後再試。</p>';
+      });
     }
+
     function renderAdminOrdersList(orders) {
       const filterVal = document.getElementById('adminFilter').value, searchVal = document.getElementById('adminSearch').value.toLowerCase();
       const filteredOrders = orders.filter(ord => {
         const hasPhone = ord.item.includes('S24U') || ord.item.includes('S25U');
-        const matchFilter = (filterVal === 'all') || (filterVal === 'phone' && (ord.mode === '手機' || (hasPhone && !ord.item.includes('+')))) || (filterVal === 'lightstick' && ord.mode === '手燈') || (filterVal === 'combo' && (ord.mode === '手機 + 手燈' || ord.mode.includes('配套') || (hasPhone && ord.item.includes('+'))));
+        const matchFilter = (filterVal === 'all') ||
+          (filterVal === 'phone' && (ord.mode === '手機' || (hasPhone && !ord.item.includes('+')))) ||
+          (filterVal === 'lightstick' && ord.mode === '手燈') ||
+          (filterVal === 'combo' && (ord.mode === '手機 + 手燈' || ord.mode.includes('配套') || (hasPhone && ord.item.includes('+'))));
         const matchSearch = !searchVal || `${ord.name} ${ord.social} ${ord.line} ${ord.item} ${ord.remarks}`.toLowerCase().includes(searchVal);
         return matchFilter && matchSearch;
       });
       document.getElementById('orderCount').innerText = filteredOrders.length;
-      const listEl = document.getElementById('orderList'); listEl.innerHTML = '';
-      if (filteredOrders.length === 0) { listEl.innerHTML = '<p class="text-stone-500 text-center py-6">目前沒有符合條件的預約單</p>'; return; }
+      const listEl = document.getElementById('orderList');
+      listEl.innerHTML = '';
+      if (filteredOrders.length === 0) {
+        listEl.innerHTML = '<p class="text-stone-500 text-center py-6">目前沒有符合條件的預約單</p>';
+        return;
+      }
       filteredOrders.forEach(ord => {
         const div = document.createElement('div');
         div.className = 'bg-[#DCEEFF]/60 border border-[#23466B]/20 p-3.5 rounded-2xl space-y-1.5 text-stone-900 relative';
-        div.innerHTML = `<div class="flex justify-between items-center font-black text-[#23466B]"><span>#[${escapeHtml(ord.mode)}]</span><div class="flex items-center gap-2"><span class="text-[10px] text-stone-600">${escapeHtml(ord.time)}</span><span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded">行數:${escapeHtml(ord.rowIdx)}</span></div></div><p><b>姓名：</b>${escapeHtml(ord.name)} ｜ <b>IG：</b>${escapeHtml(ord.social)} ｜ <b>LINE：</b>${escapeHtml(ord.line)}</p><p><b>期間：</b>${escapeHtml(ord.start)} ~ ${escapeHtml(ord.end)}</p><p><b>項目：</b>${escapeHtml(ord.item)}</p><p><b>金額：</b><span class="text-[#A94F00] font-black">${escapeHtml(ord.total)}</span> (押金: ${escapeHtml(ord.deposit)})</p><p><b>備註：</b>${escapeHtml(ord.remarks)}</p>`;
+        div.innerHTML = `<div class="flex justify-between items-center font-black text-[#23466B]"><span>#[${escapeHtml(ord.mode)}]</span><div class="flex items-center gap-2"><span class="text-[10px] text-stone-600">${escapeHtml(ord.time)}</span><span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded">行數:${escapeHtml(ord.rowIdx)}</span></div></div><p><b>姓名：</b>${escapeHtml(ord.name)} ｜ <b>社群：</b>${escapeHtml(ord.social)} ｜ <b>LINE：</b>${escapeHtml(ord.line)}</p><p><b>期間：</b>${escapeHtml(ord.start)} ~ ${escapeHtml(ord.end)}</p><p><b>項目：</b>${escapeHtml(ord.item)}</p><p><b>金額：</b><span class="text-[#A94F00] font-black">${escapeHtml(ord.total)}</span> (押金: ${escapeHtml(ord.deposit)})</p><p><b>備註：</b>${escapeHtml(ord.remarks)}</p>`;
         listEl.appendChild(div);
       });
     }
   </script>
 </body>
+
 </html>
